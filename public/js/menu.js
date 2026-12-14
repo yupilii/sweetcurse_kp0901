@@ -1,18 +1,12 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const openMenuBtn = document.querySelector('.knop1');
-    if (openMenuBtn && openMenuBtn.textContent.includes('Открыть меню')) {
-        openMenuBtn.addEventListener('click', () => {
-            const menuSection = document.getElementById('menuchka');
-            if (menuSection) menuSection.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
-
     const btnDrinks = document.getElementById('btn-drinks');
     const btnDeserts = document.getElementById('btn-deserts');
     const drinksGroup = document.getElementById('drinks-group');
     const desertsGroup = document.getElementById('deserts-group');
 
-    if (btnDrinks && btnDeserts && drinksGroup && desertsGroup) {
+    if (!drinksGroup || !desertsGroup) return;
+
+    if (btnDrinks && btnDeserts) {
         btnDrinks.addEventListener('click', () => { drinksGroup.style.display = 'flex'; desertsGroup.style.display = 'none'; });
         btnDeserts.addEventListener('click', () => { drinksGroup.style.display = 'none'; desertsGroup.style.display = 'flex'; });
     }

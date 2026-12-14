@@ -195,6 +195,13 @@ header {
     box-shadow: inset 0 0 0 5px #CDBDD8, inset 0 0 0 6px #484453;
 }
 
+a.knop1 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
 .imgblock1 {
     position: absolute;
     top: 0;
@@ -714,6 +721,7 @@ header {
     margin-bottom: 150px;
     align-items: center;
     position: relative; 
+    margin-top: 80px;
 }
 
 .menu {

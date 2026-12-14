@@ -19,7 +19,7 @@ app.use(session({
 
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, path.join(__dirname, 'image'));
+        cb(null, path.join(__dirname, '..', 'public', 'image'));
     },
     filename: function (req, file, cb) {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -229,18 +229,13 @@ app.get('/profile.html', (req, res, next) => {
     next();
 });
 
-app.use(express.static(__dirname, {
-    extensions: ['html'],
-    setHeaders: (res, filePath) => {
-        if (filePath.endsWith('server.js') || filePath.endsWith('package.json') || filePath.endsWith('db.js')) {
-            res.status(403).end();
-        }
-    }
+app.use(express.static(path.join(__dirname, '..', 'public'), {
+    extensions: ['html']
 }));
 
 app.use((req, res) => {
     if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Not found' });
-    res.status(404).sendFile(path.join(__dirname, 'index.html'));
+    res.status(404).sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
 
 app.listen(PORT, () => {

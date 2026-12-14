@@ -76,3 +76,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 });
+
+app.use(express.static(__dirname, {
+    extensions: ['html'],
+    setHeaders: (res, filePath) => {
+        if (filePath.endsWith('server.js') || filePath.endsWith('package.json') || filePath.endsWith('db.js')) {
+            res.status(403).end();
+        }
+    }
+}));
