@@ -443,3 +443,8 @@ footer {
 .authmodal .modalknop {
     width: 138px;
 }
+
+::selection {
+    background: #7D6E94;
+    color: #141318;
+}

@@ -112,11 +112,32 @@ app.post('/api/checkout', async (req, res) => {
     if (!cart.length) return res.status(400).json({ error: 'Корзина пуста' });
     if (!req.session.user) return res.status(401).json({ error: 'Необходима авторизация' });
 
-    const { name, phone } = req.body;
+    const { name, phone, payment, delivery } = req.body;
+
+    if (!name || !String(name).trim()) {
+        return res.status(400).json({ error: 'Введите имя получателя' });
+    }
+    if (!phone || !String(phone).trim()) {
+        return res.status(400).json({ error: 'Введите телефон' });
+    }
+    const digits = String(phone).replace(/\D/g, '');
+    if (digits.length !== 11) {
+        return res.status(400).json({ error: 'Некорректный телефон' });
+    }
+    if (!payment) {
+        return res.status(400).json({ error: 'Выберите способ оплаты' });
+    }
+    if (!delivery) {
+        return res.status(400).json({ error: 'Выберите способ доставки' });
+    }
+
     const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
     try {
-        const [orderResult] = await db.query('INSERT INTO orders (user_id, customer_name, customer_phone, total) VALUES (?, ?, ?, ?)', [req.session.user.id, name, phone, total]);
+        const [orderResult] = await db.query(
+            'INSERT INTO orders (user_id, customer_name, customer_phone, total) VALUES (?, ?, ?, ?)',
+            [req.session.user.id, name.trim(), phone.trim(), total]
+        );
         const orderId = orderResult.insertId;
         const itemsValues = cart.map(item => [orderId, item.name, item.price, item.qty]);
         await db.query('INSERT INTO order_items (order_id, product_name, price, quantity) VALUES ?', [itemsValues]);

@@ -1088,3 +1088,8 @@ footer {
 .regmodal .modalknop {
     width: 287px;
 }
+
+::selection {
+    background: #7D6E94;
+    color: #141318;
+}

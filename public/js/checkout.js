@@ -9,10 +9,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const user = await meRes.json();
         const nameInput = document.getElementById('checkout-name');
-        const phoneInput = document.getElementById('checkout-phone');
+        const phoneInputEl = document.getElementById('checkout-phone');
 
         if (nameInput && !nameInput.value) nameInput.value = user.login;
-        if (phoneInput && !phoneInput.value) phoneInput.value = user.phone;
+        if (phoneInputEl && !phoneInputEl.value) phoneInputEl.value = user.phone;
 
     } catch (err) { console.error(err); }
 
@@ -53,33 +53,66 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (qtyEl) qtyEl.textContent = `Количество позиций: ${totalQty}`;
     if (sumEl) sumEl.innerHTML = `Итоговая сумма: &nbsp;&nbsp;&nbsp;&nbsp; ${totalSum} ₽`;
 
+    function showError(input, message) {
+        input.style.borderColor = '#ff5c7a';
+        alert(message);
+        input.focus();
+    }
+
+    function clearErrors() {
+        document.querySelectorAll('.checkoutinput').forEach(i => {
+            i.style.borderColor = '';
+        });
+    }
+
     const checkoutBtn = document.querySelector('.checkoutbtn');
     if (checkoutBtn) {
         checkoutBtn.addEventListener('click', async (e) => {
             e.preventDefault();
+            clearErrors();
 
             if (cartData.length === 0) return alert('Ваша корзина пуста!');
 
             const nameInput = document.getElementById('checkout-name');
-            const phoneVal = document.getElementById('checkout-phone').value;
+            const phoneInputEl = document.getElementById('checkout-phone');
+            const name = nameInput.value.trim();
+            const phone = phoneInputEl.value.trim();
 
-            let payment = 'Не выбран';
-            document.querySelectorAll('input[name="payment"]').forEach(r => { if (r.checked) payment = r.nextElementSibling.textContent; });
+            if (!name) {
+                return showError(nameInput, 'Введите имя получателя.');
+            }
 
-            let delivery = 'Не выбран';
-            document.querySelectorAll('input[name="delivery"]').forEach(r => { if (r.checked) delivery = r.nextElementSibling.textContent; });
+            if (!phone) {
+                return showError(phoneInputEl, 'Введите телефон.');
+            }
 
-            if (!nameInput.value || !phoneVal) return alert('Заполните имя и телефон.');
+            const digits = phone.replace(/\D/g, '');
+            if (digits.length !== 11) {
+                return showError(phoneInputEl, 'Введите телефон полностью: +7 (999) 321-54-76');
+            }
+
+            const paymentRadio = document.querySelector('input[name="payment"]:checked');
+            if (!paymentRadio) {
+                return alert('Выберите способ оплаты.');
+            }
+
+            const deliveryRadio = document.querySelector('input[name="delivery"]:checked');
+            if (!deliveryRadio) {
+                return alert('Выберите способ доставки.');
+            }
+
+            const payment = paymentRadio.nextElementSibling.textContent.trim();
+            const delivery = deliveryRadio.nextElementSibling.textContent.trim();
 
             try {
                 const res = await fetch('/api/checkout', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        name: nameInput.value,
-                        phone: phoneVal,
-                        payment: payment,
-                        delivery: delivery
+                        name,
+                        phone,
+                        payment,
+                        delivery
                     })
                 });
 

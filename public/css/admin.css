@@ -111,3 +111,8 @@ input, select {
 footer {
     margin-top: auto;
 }
+
+::selection {
+    background: #7D6E94;
+    color: #141318;
+}

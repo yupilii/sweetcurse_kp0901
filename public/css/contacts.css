@@ -1,0 +1,344 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141318;
+    overflow-x: hidden;
+}
+
+@font-face {
+    font-family: 'lora';
+    src: url(/font/Lora.ttf);
+}
+
+@font-face {
+    font-family: 'spel';
+    src: url(/font/CCSpellcaster\ Italic.ttf);
+}
+
+@font-face {
+    font-family: 'miama';
+    src: url(/font/miamanueva.ttf);
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+}
+
+.headerblock {
+    padding-top: 10px;
+    padding-left: 32px;
+    padding-right: 88px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.headerline {
+    height: 1px;
+    background-color: #393136;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.logo {
+    display: inline-block;
+    line-height: 0;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: row;
+    gap: 100px;
+    margin: 40px auto 0;
+}
+
+.textnavigation {
+    font-family: 'lora';
+    font-size: 25px;
+    color: #CDBDD8;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.navtext {
+    line-height: 1;
+}
+
+.textline {
+    width: 85px;
+    height: 0;
+    margin-top: 2px;
+    opacity: 0;
+    overflow: hidden;
+    transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.textnavigation:hover .textline {
+    height: auto;
+    opacity: 1;
+}
+
+.iconnav {
+    display: flex;
+    flex-direction: row;
+    gap: 35px;
+    height: 29px;
+    margin-top: 37px;
+}
+
+.iconn {
+    display: inline-flex;
+    line-height: 0;
+}
+
+.contactsBlock{
+    display: flex;
+    flex-direction: row;
+    margin-top: 70px;
+    gap: 163px;
+    justify-content: center;
+    align-items: center;
+}
+
+.textContacts{
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    max-width: 731px;
+}
+
+.contactsTitle{
+    font-size: 120px;
+    color: #7D6E94;
+    font-family: 'spel';
+}
+
+.contText{
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.textCont{
+    font-size: 35px;
+    font-family: 'lora';
+    color: #CDBDD8;
+}
+
+.violet{
+    font-size: 35px;
+    font-family: 'lora';
+    color: #7D6E94;
+    font-weight: 600;
+}
+
+.map{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 150px;
+}
+
+footer {
+    width: 100%;
+    background-color: #141318;
+    border-top: 1px solid #393136;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 31px; 
+    padding-top: 35px; 
+    padding-bottom: 50px; 
+}
+
+.footerblock {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.logofooter {
+    flex-shrink: 0;
+}
+
+.infofooter {
+    display: flex;
+    flex-direction: row;
+    gap: 200px;
+    margin-left: 180px;
+}
+
+.titlefooter {
+    font-family: 'lora';
+    font-size: 25px;
+    color: #CDBDD8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.navfooter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.linkfooter {
+    font-family: 'lora';
+    font-size: 25px;
+    color: #CDBDD8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.linkfooter:hover {
+    color: #8D68A7;
+}
+
+.contactfooter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contactitem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.contactitem img {
+    object-fit: contain;
+}
+
+.contacttext {
+    font-family: 'lora';
+    font-size: 25px;
+    color: #CDBDD8;
+}
+
+.schedulefooter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scheduletext {
+    font-family: 'lora';
+    font-size: 25px;
+    color: #CDBDD8;
+}
+
+.modaloverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(20, 19, 24, 0.8); 
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modalblock {
+    background-color: #E5DAED;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.regmodal {
+    width: 607px;
+    height: 555px;
+    padding-top: 58px;
+}
+
+.authmodal {
+    width: 607px;
+    height: 445px;
+    padding-top: 58px;
+}
+
+.modaltitle {
+    font-family: 'lora';
+    font-size: 35px;
+    color: #141318;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+.modalform {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.modalinput {
+    width: 425px;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid #141318;
+    background-color: transparent;
+    font-family: 'lora';
+    font-size: 25px;
+    color: #141318;
+    outline: none;
+}
+
+.modalinput::placeholder {
+    color: #7D6E94;
+    font-family: 'lora';
+    font-size: 25px;
+}
+
+.modalknop {
+    width: 287px;
+    height: 61px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.modaltext {
+    font-family: 'lora';
+    font-size: 15px;
+    color: #141318;
+}
+
+.modallink {
+    font-family: 'lora';
+    font-size: 18px;
+    color: #8D68A7;
+    text-decoration: none;
+}
+
+.modallink:hover {
+    text-decoration: underline;
+}
+
+.authmodal .modalknop {
+    width: 138px;
+}
+
+.regmodal .modalknop {
+    width: 287px;
+}
+
+::selection {
+    background: #7D6E94;
+    color: #141318;
+}
